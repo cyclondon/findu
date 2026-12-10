@@ -1,0 +1,29 @@
+<style>.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:30px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pl.hot{background:var(--navy);color:#fff;border-color:var(--navy)}.pl.hot li{color:#d6dfeb}
+.pl h3{font-size:26px;font-weight:900}.pl small{display:block;font-size:14px;color:var(--mut);font-weight:700}.pl.hot small{color:#ffb98c}
+.pl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.pl li{padding-left:28px;position:relative;color:var(--mut)}
+.pl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:9px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
+.pl .btn{margin-top:auto}
+.price{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}.pl.hot .price{border-color:#ffffff2e}
+.offer{justify-self:start;background:var(--or);color:#fff;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
+.pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pr s{color:var(--mut);font-size:18px;font-weight:700}.pl.hot .pr s{color:#9fb0c6}
+.pr b{font-size:38px;font-weight:900;line-height:1}.pr .unit{font-weight:700;color:var(--mut)}.pl.hot .pr .unit{color:#d6dfeb}
+.pl ul.fees{gap:4px}.pl ul.fees li{font-size:14px;padding-left:0}.pl ul.fees li::before{display:none}</style>
+<section class="band" id="plans" style="background:light-dark(#eaeff5,#0e1a2e)"><div class="wrap">
+ <h2><span class="zh">套餐</span><span class="en">Plans</span></h2>
+ <div class="plans">
+  <div class="pl"><h3><span class="zh">基本</span><span class="en">Starter</span><small><span class="zh">一頁網站</span><span class="en">One-page site</span></small></h3>
+   <ul class="zh"><li>一頁網站，中英文分開版</li><li>完工相、服務、服務地區</li><li>WhatsApp 掣同 Google 地圖</li><li>Google 商家檔案設定</li></ul>
+   <ul class="en"><li>One-page site in Chinese and English</li><li>Job photos, services, service areas</li><li>WhatsApp button and Google map</li><li>Google Business Profile set-up</li></ul>
+   <div class="price"><span class="offer"><span class="zh">開業優惠</span><span class="en">Launch offer</span></span><div class="pr"><s>HK$3,800</s><b>HK$3,000</b><span class="unit"><span class="zh">一次性</span><span class="en">one-off</span></span></div><ul class="fees"><li><span class="zh">寄存及保養 HK$800 / 年</span><span class="en">Hosting and upkeep HK$800 a year</span></li><li><span class="zh">網域按實際成本，由你支付（.com 約 HK$100–200 / 年）</span><span class="en">Domain paid by you at cost (a .com is about HK$100–200 a year)</span></li></ul></div><a class="btn" href="@WA:starter@"><span class="zh">查詢基本套餐</span><span class="en">Ask about Starter</span></a></div>
+  <div class="pl hot"><h3><span class="zh">標準</span><span class="en">Standard</span><small><span class="zh">推薦</span><span class="en">Recommended</span></small></h3>
+   <ul class="zh"><li>基本套餐全部內容</li><li>多頁網站：服務、作品、關於我哋</li><li>工程相簿，分類展示</li><li>牌照、認證同保養資料</li></ul>
+   <ul class="en"><li>Everything in Starter</li><li>Several pages: services, projects, about</li><li>Project gallery by category</li><li>Licences, certificates and warranty info</li></ul>
+   <div class="price"><span class="offer"><span class="zh">開業優惠</span><span class="en">Launch offer</span></span><div class="pr"><s>HK$6,800</s><b>HK$4,800</b><span class="unit"><span class="zh">一次性</span><span class="en">one-off</span></span></div><ul class="fees"><li><span class="zh">寄存及保養 HK$800 / 年</span><span class="en">Hosting and upkeep HK$800 a year</span></li><li><span class="zh">網域按實際成本，由你支付（.com 約 HK$100–200 / 年）</span><span class="en">Domain paid by you at cost (a .com is about HK$100–200 a year)</span></li></ul></div><a class="btn" href="@WA:standard@"><span class="zh">查詢標準套餐</span><span class="en">Ask about Standard</span></a></div>
+  <div class="pl"><h3><span class="zh">月費跟進</span><span class="en">Monthly care</span><small><span class="zh">網站加社交媒體</span><span class="en">Website plus social</span></small></h3>
+   <ul class="zh"><li>隨時更新相片同資料</li><li>每月社交媒體帖文</li><li>每月一條宣傳短片</li><li>網站流量報告</li></ul>
+   <ul class="en"><li>Photo and detail updates any time</li><li>Monthly social media posts</li><li>One promo video a month</li><li>Website visitor report</li></ul>
+   <div class="price"><div class="pr"><b>HK$980</b><span class="unit"><span class="zh">/ 月</span><span class="en">a month</span></span></div></div><a class="btn" href="@WA:monthly@"><span class="zh">查詢月費</span><span class="en">Ask about Monthly</span></a></div>
+ </div>
+</div></section>

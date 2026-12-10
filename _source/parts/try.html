@@ -1,0 +1,32 @@
+<style>.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,60px);align-items:start;margin-top:30px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form input,.form select{font:16px "Noto Sans HK",sans-serif;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Noto Sans HK",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{border-color:var(--or);background:light-dark(#fff1e8,#3a2414)}
+.chips i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.form .small{font-size:13px;color:var(--mut);margin:0}
+.pwrap{position:sticky;top:84px}.phone{margin:0 auto;width:min(100%,360px);background:#05101f;border-radius:40px;padding:10px;box-shadow:0 30px 60px #0f1d3355}
+.scr{height:640px;border-radius:31px;overflow-y:auto;overflow-x:hidden;background:#fff;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.flip{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-weight:900}.flip button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}.flip span{min-width:150px;text-align:center}
+@media(max-width:860px){.try{grid-template-columns:1fr}.pwrap{position:relative;top:0}.scr{height:560px}}</style>
+<section class="band" id="try"><div class="wrap">
+ <h2><span class="zh">即刻試：你間舖嘅網站</span><span class="en">Try it: your shop's website</span></h2>
+ <p class="lede zh">打你嘅店名，揀行業同風格，即刻睇到你嘅網站樣辦。鍾意就 WhatsApp 我哋整真嘅。</p>
+ <p class="lede en">Type your shop name and pick a trade and style. Your website sample appears in the phone. Like it? WhatsApp us to build the real one.</p>
+ <div class="try">
+  <form class="form" id="f">
+   <label><span class="zh">店名（中文）</span><span class="en">Shop name (Chinese)</span><input id="nz" maxlength="20" value="陳師傅鋁窗工程" autocomplete="organization"></label>
+   <label><span class="zh">店名（英文，可留空）</span><span class="en">Shop name (English, optional)</span><input id="ne" maxlength="36" value="Chan's Aluminium Windows"></label>
+   <label><span class="zh">行業</span><span class="en">Trade</span><select id="tr"></select></label>
+   <div style="display:grid;gap:6px"><span style="font-weight:700;font-size:15px"><span class="zh">版面</span><span class="en">Layout</span></span><div class="chips" id="ly" role="group" aria-label="Layout"></div></div>
+   <div style="display:grid;gap:6px"><span style="font-weight:700;font-size:15px"><span class="zh">顏色</span><span class="en">Colours</span></span><div class="chips" id="th" role="group" aria-label="Colours"></div></div>
+   <label><span class="zh">主要服務地區</span><span class="en">Main district</span><select id="ds"></select></label>
+   <label><span class="zh">WhatsApp 號碼</span><span class="en">WhatsApp number</span><input id="ph" inputmode="tel" maxlength="9" placeholder="0000 0000"></label>
+   <a class="btn" id="order" href="https://wa.me/85261427288"><span class="zh">WhatsApp 我哋整真嘅</span><span class="en">WhatsApp us to build it</span></a>
+   <p class="small"><span class="zh">樣辦只供參考，真網站會用你自己嘅相同資料。</span><span class="en">Sample only: your real site uses your own photos and details.</span></p>
+  </form>
+  <div class="pwrap"><div class="phone"><div class="scr" id="pv" aria-live="polite"></div></div>
+   <div class="flip"><button type="button" id="lyp" aria-label="Previous layout">‹</button><span id="lyl"></span><button type="button" id="lyn" aria-label="Next layout">›</button></div></div>
+ </div>
+</div></section>

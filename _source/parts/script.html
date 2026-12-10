@@ -1,0 +1,82 @@
+<script>{
+const root=document.documentElement,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TR={win:{zh:'鋁窗工程',en:'Aluminium windows',hz:'換窗、整窗，一個 WhatsApp 搞掂',he:'Window replacement and repairs, sorted with one WhatsApp',s:[['換鋁窗','New windows'],['窗鉸維修','Hinge repairs'],['玻璃更換','Glass replacement'],['防水打膠','Leak sealing']],img:'@R@img/w19-casement-bedroom-800.webp',ic:'M8 6h32v36H8zM24 6v36M8 24h32'},
+ reno:{zh:'裝修工程',en:'Renovation',hz:'大細裝修，報價清清楚楚',he:'Renovations big and small, with clear quotes',s:[['全屋裝修','Full-flat renovation'],['廚房浴室翻新','Kitchen and bathroom'],['油漆批盪','Painting and plaster'],['地板工程','Flooring']],ic:'M6 40h36M10 40V20l14-12 14 12v20M20 40V28h8v12'},
+ plumb:{zh:'水電工程',en:'Plumbing and electrical',hz:'水電維修，WhatsApp 即問即答',he:'Plumbing and electrical repairs, just WhatsApp',s:[['水喉維修','Plumbing repairs'],['通渠','Drain clearing'],['熱水爐安裝','Water heaters'],['電掣插蘇','Switches and sockets']],ic:'M26 4L12 26h12l-4 18 16-24H24z'},
+ glass:{zh:'玻璃鏡',en:'Glass and mirrors',hz:'浴屏、鏡、玻璃，度身訂造',he:'Shower screens, mirrors and glass, made to measure',s:[['浴屏','Shower screens'],['訂造鏡','Custom mirrors'],['玻璃枱面','Glass tops'],['玻璃門','Glass doors']],img:'@R@img/sh-black-double-800.webp',ic:'M12 6h24v36H12zM18 14l10 10M18 22l6 6'},
+ ac:{zh:'冷氣工程',en:'Air-conditioning',hz:'冷氣安裝、清洗、維修',he:'Air-con fitting, cleaning and repairs',s:[['冷氣安裝','Installation'],['冷氣清洗','Cleaning'],['維修加雪種','Repairs and gas'],['移機','Relocation']],ic:'M6 12h36v14H6zM12 34c0 4 4 4 4 8M24 34c0 4 4 4 4 8M36 34c0 4-4 4-4 8'},
+ furn:{zh:'傢俬訂造',en:'Custom furniture',hz:'傢俬度身訂造，啱晒你屋企',he:'Made-to-measure furniture for your home',s:[['衣櫃','Wardrobes'],['廚櫃','Kitchen cabinets'],['書櫃','Bookcases'],['床架','Bed frames']],ic:'M8 6h32v36H8zM24 6v36M20 22v6M28 22v6'}};
+const TH={blue:{zh:'經典藍',en:'Classic blue',bg:'#1d4e89',dk:'#123660',ac:'#f26b1d',pg:'#f4f7fb',ink:'#0f2238',r:'18px',f:'"Noto Sans HK",sans-serif'},
+ ind:{zh:'工業黑',en:'Industrial',bg:'#1f2326',dk:'#111315',ac:'#f5c518',pg:'#eceeef',ink:'#16191b',r:'4px',f:'"Noto Sans HK",sans-serif'},
+ clean:{zh:'簡約白',en:'Clean white',bg:'#ffffff',dk:'#111111',ac:'#111111',pg:'#ffffff',ink:'#111111',r:'999px',f:'"Noto Sans HK",sans-serif'},
+ wood:{zh:'暖木',en:'Warm wood',bg:'#7a5233',dk:'#4e3420',ac:'#c8752c',pg:'#f7f0e6',ink:'#3a2716',r:'12px',f:'"Noto Serif HK","Noto Sans HK",serif'}};
+const DS=[['沙田','Sha Tin'],['火炭','Fo Tan'],['大埔','Tai Po'],['油尖旺','Yau Tsim Mong'],['深水埗','Sham Shui Po'],['九龍城','Kowloon City'],['觀塘','Kwun Tong'],['荃灣','Tsuen Wan'],['屯門','Tuen Mun'],['元朗','Yuen Long'],['港島東','Island East'],['灣仔','Wan Chai']];
+let th='blue';
+function fillSelects(){const en=root.dataset.l==='en',t=$('tr').value||'win',d=$('ds').value||'0';
+ $('tr').innerHTML=Object.entries(TR).map(([k,v])=>`<option value="${k}">${en?v.en:v.zh}</option>`).join('');$('tr').value=t;
+ $('ds').innerHTML=DS.map((d,i)=>`<option value="${i}">${en?d[1]:d[0]}</option>`).join('');$('ds').value=d;
+ $('ly').innerHTML=LY.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ly}">${en?l[2]:l[1]}</button>`).join('');
+ $('th').innerHTML=Object.entries(TH).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===th}"><i style="background:${v.k==='clean'?'#fff':v.bg};border-color:${v.ac}"></i>${en?v.en:v.zh}</button>`).join('')}
+$('th').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.k;[...$('th').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const LY=[['classic','經典','Classic'],['photo','大相','Photo'],['card','名片','Card'],['edit','雜誌','Editorial']];let ly=0;
+function setLy(i){ly=(i+LY.length)%LY.length;[...$('ly').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===ly));draw()}
+$('ly').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLy(+b.dataset.i)});$('lyp').onclick=()=>setLy(ly-1);$('lyn').onclick=()=>setLy(ly+1);
+function draw(){const en=root.dataset.l==='en',T=TR[$('tr').value],S=TH[th],D=DS[+$('ds').value];
+ const nz=$('nz').value.trim()||'你嘅店名',ne=$('ne').value.trim()||'Your shop name',name=esc(en?ne:nz),ini=esc(Array.from(en?ne:nz)[0]||'F');
+ const raw=$('ph').value.replace(/\D/g,''),ph=raw.length===8?raw.slice(0,4)+' '+raw.slice(4):'0000 0000';
+ const light=th==='clean',acInk=th==='ind'?'#111':'#fff',R=S.r,R2=th==='clean'?'14px':S.r;
+ const trade=esc(en?T.en:T.zh),dist=esc(en?D[1]:D[0]),hero=esc(en?T.he:T.hz),sub=en?'Send us a photo on WhatsApp for advice and a quote.':'影張相 WhatsApp 我哋，即刻俾意見同報價。';
+ const sv=T.s.map(x=>esc(en?x[1]:x[0])),near=[D,...DS.filter(x=>x!==D).slice(0,3)].map(d=>esc(en?d[1]:d[0]));
+ const t=(zh,e)=>en?e:zh,icon=(c,sz)=>`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="${c}" stroke-width="2.6" aria-hidden="true"><path d="${T.ic}"/></svg>`;
+ const map=`<div style="margin:0 16px 18px;height:110px;border-radius:${R2};background:#dfe8f3;position:relative;overflow:hidden"><svg viewBox="0 0 300 120" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C80 60 160 100 300 70" stroke="#9cc6e8" stroke-width="14" fill="none"/><path d="M60 0L80 120M0 40L300 55M210 0L200 120" stroke="#fff" stroke-width="8"/></svg><svg viewBox="0 0 64 64" width="32" height="32" style="position:absolute;left:46%;top:20%" aria-hidden="true"><path d="M32 4C20.4 4 11 13.4 11 25c0 15.8 21 35 21 35s21-19.2 21-35C53 13.4 43.6 4 32 4z" fill="${S.ac}"/><circle cx="32" cy="25" r="10" fill="#fff"/></svg></div>`;
+ const pics=n=>[...Array(n)].map((_,i)=>`<div style="aspect-ratio:${n===4?'1/1':'3/4'};border-radius:${R2};background:linear-gradient(${150+i*30}deg,${S.bg}33,${S.ac}44);display:grid;place-items:center;font-size:11px;color:${S.ink}99">${t('你嘅相','Your photo')}</div>`).join('');
+ const chips=near.map((d,i)=>`<span style="border:1.5px solid ${i?S.ink+'55':S.ac};border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700">${d}</span>`).join('');
+ const foot=(bg)=>`<div style="background:${bg};color:#fff;text-align:center;padding:20px 16px"><div style="font-weight:900;font-size:17px">${t('WhatsApp 即刻報價','WhatsApp us for a quote')}</div><div style="font-size:13px;opacity:.8;margin-top:4px">WhatsApp ${ph}</div><div style="font-size:11px;opacity:.6;margin-top:12px">${t('網站由 搵到你 FindU 製作','Website by FindU')}</div></div>`;
+ const H=(txt,m='0 16px 10px')=>`<div style="font-weight:900;font-size:17px;margin:${m}">${txt}</div>`;
+ const pill=(txt,sz=12)=>`<span style="display:inline-block;background:${S.ac};color:${acInk};font-weight:900;font-size:${sz}px;padding:${sz>12?'10px 18px':'7px 12px'};border-radius:${R}">${txt}</span>`;
+ const art=T.img?`<img src="${T.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<div style="position:absolute;inset:0;background:${light?'#eceff3':S.bg}"><svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="pt" width="64" height="64" patternUnits="userSpaceOnUse"><g transform="translate(8 8)">${icon(light?'#0002':'#ffffff22',48).replace(/<\/?svg[^>]*>/g,'')}</g></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg></div>`;
+ let h='';const L=LY[ly][0];
+ if(L==='classic'){const hc=light?'#111':'#fff',sb=light?'#555':'#ffffffcc';
+  h=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:${light?'#fff':S.dk};color:${light?'#111':'#fff'};${light?'border-bottom:1px solid #ddd':''}"><b style="font-size:15px;line-height:1.2">${name}</b>${pill('WhatsApp')}</div>
+  <div style="background:${S.bg};color:${hc};padding:26px 18px 30px;position:relative;overflow:hidden"><div style="position:absolute;right:-14px;top:-6px;opacity:.16">${icon(hc,120)}</div>
+   <div style="font-size:12px;font-weight:700;color:${sb}">${trade} · ${dist}</div><div style="font-size:25px;font-weight:900;line-height:1.2;margin-top:8px">${hero}</div>
+   <div style="font-size:13px;color:${sb};margin-top:10px">${sub}</div><div style="margin-top:16px">${pill('WhatsApp '+ph,14)}</div></div>
+  ${H(t('我哋做咩','What we do'),'20px 16px 10px')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px">${sv.map(x=>`<div style="background:${light?'#f4f4f4':'#fff'};border:1px solid #0001;border-radius:${R2};padding:12px;font-weight:700;font-size:13px"><span style="display:block;width:22px;height:4px;background:${S.ac};border-radius:2px;margin-bottom:8px"></span>${x}</div>`).join('')}</div>
+  ${H(t('完工相片','Recent jobs'),'20px 16px 10px')}<div style="display:flex;gap:8px;padding:0 16px">${pics(3).replace(/<div style="aspect/g,'<div style="flex:1;aspect')}</div>
+  ${H(t('服務地區','Where we work'),'20px 16px 10px')}<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 18px">${chips}</div>${map}${foot(light?'#111':S.dk)}`}
+ else if(L==='photo'){
+  h=`<div style="position:relative;height:430px;color:#fff;overflow:hidden">${art}<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0008 0%,#0000 28%,#0000 45%,#000d 100%)"></div>
+   <div style="position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px"><b style="font-size:15px;line-height:1.2;text-shadow:0 1px 6px #000a">${name}</b>${pill('WhatsApp')}</div>
+   <div style="position:absolute;left:18px;right:18px;bottom:22px"><div style="font-size:12px;font-weight:700;opacity:.85">${trade} · ${dist}</div><div style="font-size:27px;font-weight:900;line-height:1.18;margin-top:6px">${hero}</div><div style="margin-top:14px">${pill('WhatsApp '+ph,14)}</div></div></div>
+  <div style="padding:8px 0">${sv.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid #0001;font-weight:700;font-size:15px">${x}<span style="color:${S.ac};font-weight:900">→</span></div>`).join('')}</div>
+  ${H(t('完工相片','Recent jobs'),'18px 16px 10px')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 18px">${pics(4)}</div>
+  ${H(t('服務地區','Where we work'))}<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 18px">${chips}</div>${map}${foot(light?'#111':S.dk)}`}
+ else if(L==='card'){const bd=light?'#111':S.bg;
+  h=`<div style="padding:26px 18px 22px;text-align:center;background:linear-gradient(${S.bg}${light?'':'22'},${S.pg})">
+   <div style="width:78px;height:78px;border-radius:50%;background:${bd};color:#fff;display:grid;place-items:center;margin:0 auto;font-size:32px;font-weight:900;border:4px solid ${S.ac};box-shadow:0 8px 20px #0002">${ini}</div>
+   <div style="font-weight:900;font-size:21px;margin-top:12px;line-height:1.2">${name}</div><div style="font-size:12px;opacity:.7;margin-top:2px">${trade} · ${dist}</div>
+   <div style="font-size:15px;font-weight:700;margin:14px 0 16px;line-height:1.4">${hero}</div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${pill('WhatsApp '+ph,13)}<span style="display:inline-block;border:2px solid ${S.ink};font-weight:900;font-size:13px;padding:8px 16px;border-radius:${R}">${t('致電','Call')}</span></div></div>
+  ${H(t('我哋做咩','What we do'),'18px 16px 10px')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px">${sv.map(x=>`<div style="background:#fff;border-radius:${R2};padding:16px 10px;text-align:center;box-shadow:0 4px 14px #0f1d3314;font-weight:700;font-size:13px"><div style="width:42px;height:42px;border-radius:50%;background:${S.ac}22;display:grid;place-items:center;margin:0 auto 8px">${icon(S.ac,26)}</div>${x}</div>`).join('')}</div>
+  ${H(t('完工相片','Recent jobs'),'20px 16px 10px')}<div style="display:flex;gap:8px;padding:0 16px;overflow:hidden">${pics(3).replace(/<div style="aspect/g,'<div style="flex:0 0 42%;aspect')}</div>
+  ${H(t('服務地區','Where we work'),'20px 16px 10px')}<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 18px">${chips}</div>${map}
+  <div style="margin:0 16px 18px;background:${bd};color:#fff;border-radius:${R2};padding:18px;text-align:center"><div style="font-weight:900">${t('WhatsApp 即刻報價','WhatsApp us for a quote')}</div><div style="font-size:13px;opacity:.8;margin-top:4px">WhatsApp ${ph}</div></div>
+  <div style="text-align:center;font-size:11px;opacity:.55;padding:0 0 16px">${t('網站由 搵到你 FindU 製作','Website by FindU')}</div>`}
+ else{
+  h=`<div style="padding:18px 18px 0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:14px;letter-spacing:.5px">${name}</b><span style="font-weight:900;font-size:13px;border-bottom:3px solid ${S.ac}">WhatsApp ↗</span></div>
+   <div style="border-top:2px solid ${S.ink};margin-top:12px;padding-top:20px"><div style="font-size:12px;opacity:.65">${trade} — ${dist}</div>
+   <div style="font-size:31px;font-weight:900;line-height:1.12;margin-top:10px">${hero}</div><div style="font-size:14px;opacity:.8;margin-top:14px;line-height:1.5">${sub}</div>
+   <div style="margin-top:16px;font-weight:900;font-size:16px;display:inline-block;border-bottom:3px solid ${S.ac}">WhatsApp ${ph} →</div></div>
+   <div style="margin-top:26px">${sv.map((x,i)=>`<div style="display:flex;gap:16px;align-items:baseline;border-top:1px solid ${S.ink}33;padding:13px 0"><span style="font-weight:900;color:${S.ac};font-size:13px">0${i+1}</span><span style="font-weight:700;font-size:16px">${x}</span></div>`).join('')}</div>
+   <div style="border-top:1px solid ${S.ink}33;padding:16px 0"><div style="font-size:12px;opacity:.65">${t('服務地區','Where we work')}</div><div style="font-weight:700;margin-top:4px">${near.join(' · ')}</div></div>
+   <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:18px">${pics(2)}</div></div>${map}
+   <div style="padding:16px 18px 20px;border-top:2px solid ${S.ink};margin:0 18px;font-size:11px;opacity:.6;text-align:center">${t('網站由 搵到你 FindU 製作','Website by FindU')}</div>`}
+ $('pv').innerHTML=`<div style="font-family:${S.f};background:${S.pg};color:${S.ink};min-height:100%">${h}</div>`;$('pv').scrollTop=0;
+ $('lyl').textContent=`${t('版面','Layout')} ${ly+1}/${LY.length}：${t(LY[ly][1],LY[ly][2])}`;
+ const msg=`你好，我想整網站：\n店名：${nz}${$('ne').value.trim()?' / '+$('ne').value.trim():''}\n行業：${T.zh}\n版面：${LY[ly][1]}\n顏色：${S.zh}\n地區：${D[0]}`;
+ $('order').href='https://wa.me/85261427288?text='+encodeURIComponent(msg)}
+['nz','ne','ph'].forEach(id=>$(id).addEventListener('input',draw));['tr','ds'].forEach(id=>$(id).addEventListener('change',draw));
+$('f').addEventListener('submit',e=>e.preventDefault());
+fillSelects();draw();
+}</script>
